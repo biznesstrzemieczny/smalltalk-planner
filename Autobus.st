@@ -1,0 +1,2 @@
+OdcinekPodrozy subclass: Autobus [
+]
