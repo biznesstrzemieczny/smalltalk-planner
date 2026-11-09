@@ -6,9 +6,9 @@ Number extend [
         reszta := calosc \\ skala.
         reszta = 0 ifTrue: [^(calosc // skala) printString].
         reszta := reszta printString.
-        [reszta size < miejsca] whileTrue: [reszta := '0', reszta].
+        [reszta size < miejsca] whileTrue: [reszta := '0' , reszta].
         [reszta last = $0] whileTrue: [reszta := reszta copyFrom: 1 to: reszta size - 1].
-        ^(calosc // skala) printString, '.', reszta
+        ^(calosc // skala) printString , '.' , reszta
     ]
 ]
 
