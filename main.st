@@ -6,10 +6,11 @@ FileStream fileIn: 'Samochod.st'.
 FileStream fileIn: 'Trasa.st'.
 FileStream fileIn: 'A_opoznienia.st'.
 FileStream fileIn: 'PlanerPodrozy.st'.
+FileStream fileIn: 'E_ekologia.st'.
 
 Transcript showCr: 'Wczytano klasy GoSmall'.
 
-| pieszo autobus rower samochod trasa1 trasa2 trasa3 blad |
+| pieszo autobus rower samochod trasa1 trasa2 trasa3 blad planer |
 blad := [:kod | kod on: Error do: [:e | Transcript showCr: 'BLAD: ' , e messageText displayString]].
 
 Transcript showCr: '===== M1: odcinki ====='.
@@ -21,6 +22,8 @@ Transcript showCr: pieszo opis.
 Transcript showCr: autobus opis.
 Transcript showCr: rower opis.
 Transcript showCr: samochod opis.
+(Array with: pieszo with: autobus with: rower with: samochod)
+    do: [:o | Transcript showCr: o class name, ': ', o emisjaCO2 printString, ' g CO2'].
 blad value: [Pieszo od: 'Oliwa' do: 'Zaspa' dystans: - 1].
 blad value: [Pieszo od: 'Oliwa' do: 'Zaspa' dystans: 'trzy'].
 blad value: [Pieszo od: 'Oliwa' do: 'Oliwa' dystans: 1].
@@ -39,6 +42,13 @@ blad value: [pieszo + trasa1].
 
 Transcript showCr: '===== M3: trasa ====='.
 trasa3 drukuj.
+trasa3 drukujEmisje.
+planer := PlanerPodrozy new.
+planer dodaj: trasa1; dodaj: trasa2; dodaj: trasa3.
+planer porownajEmisje.
+Transcript showCr: 'Najbardziej ekologiczna:'.
+planer najbardziejEkologiczna drukuj.
+blad value: [PlanerPodrozy new najbardziejEkologiczna].
 
 Transcript showCr: '===== A: opoznienia ====='.
 autobus opoznienie: 10.
