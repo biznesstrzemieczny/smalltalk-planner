@@ -5,12 +5,12 @@ Object subclass: PlanerPodrozy [
         ^super new ustawTrasy: OrderedCollection new
     ]
 
-    ustawTrasy: kolekcja [ trasy := kolekcja ]
-    trasy [ ^trasy ]
+    ustawTrasy: kolekcja [trasy := kolekcja]
+    trasy [^trasy]
 
     dodaj: trasa [
         (trasa isKindOf: Trasa)
-            ifFalse: [^self error: 'Do planera mozna dodac tylko trase'].
+        ifFalse: [^self error: 'Do planera mozna dodac tylko trase'].
         trasy add: trasa
     ]
 ]
