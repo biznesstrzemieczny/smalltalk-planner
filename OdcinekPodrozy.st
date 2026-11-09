@@ -1,11 +1,14 @@
 Number extend [
     jakoTekst: miejsca [
-        | skala wynik |
+        | skala calosc reszta |
         skala := 10 raisedTo: miejsca.
-        wynik := (self * skala) rounded / skala.
-        ^wynik isInteger
-        ifTrue: [wynik printString]
-        ifFalse: [wynik asFloat printString]
+        calosc := (self * skala) rounded.
+        reszta := calosc \\ skala.
+        reszta = 0 ifTrue: [^(calosc // skala) printString].
+        reszta := reszta printString.
+        [reszta size < miejsca] whileTrue: [reszta := '0', reszta].
+        [reszta last = $0] whileTrue: [reszta := reszta copyFrom: 1 to: reszta size - 1].
+        ^(calosc // skala) printString, '.', reszta
     ]
 ]
 
